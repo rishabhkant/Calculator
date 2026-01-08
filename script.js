@@ -1,30 +1,70 @@
 // Kindly do not modify the prewritten code.
 // Your task is to implement the functions below to make the calculator work.
 
-let display = document.getElementById('display');
-let currentInput = '';
+// let display = document.getElementById('display');
+// let currentInput = '';
 
-function clearDisplay() {
-    // TODO: Implement the clearDisplay function
-    // This function should reset the currentInput and update the display
+// function clearDisplay() {
+//     // TODO: Implement the clearDisplay function
+//     // This function should reset the currentInput and update the display
+// }
+
+// function deleteLast() {
+//     // TODO: Implement the deleteLast function
+//     // This function should remove the last character from currentInput and update the display
+// }
+
+// function appendNumber(number) {
+//     // TODO: Implement the appendNumber function
+//     // This function should add the given number to currentInput and update the display
+// }
+
+// function appendOperator(operator) {
+//     // TODO: Implement the appendOperator function
+//     // This function should add the given operator to currentInput and update the display
+// }
+
+// function calculateResult() {
+//     // TODO: Implement the calculateResult function
+//     // This function should evaluate the currentInput, display the result, and handle errors
+// }
+
+
+
+const display = document.getElementById('display');
+let currentInput = ''
+
+function clearDisplay(){
+    currentInput = 0;
+    display.textContent = currentInput;
 }
 
-function deleteLast() {
-    // TODO: Implement the deleteLast function
-    // This function should remove the last character from currentInput and update the display
+function deletedLast(){
+    currentInput.slice(0,-1);
+    display.textContent = currentInput || "0";
 }
 
-function appendNumber(number) {
-    // TODO: Implement the appendNumber function
-    // This function should add the given number to currentInput and update the display
+function appendOperator(x){
+    currentInput = currentInput + x;
+    display.textContent = currentInput;
 }
 
-function appendOperator(operator) {
-    // TODO: Implement the appendOperator function
-    // This function should add the given operator to currentInput and update the display
+function appendNumber(x){
+    currentInput += x;
+    display.textContent = currentInput;
 }
 
-function calculateResult() {
-    // TODO: Implement the calculateResult function
-    // This function should evaluate the currentInput, display the result, and handle errors
+function calculateResult(){
+    let result = eval(currentInput);
+    display.textContent = result;
 }
+
+
+const btn = document.querySelectorAll('button');
+btn.forEach(element => {
+    element.addEventListener('click' , (e)=>{
+        let num = parseInt(e.target.textContent);
+        appendNumber(num);
+    })
+});
+
