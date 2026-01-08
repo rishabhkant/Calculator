@@ -1,0 +1,68 @@
+/* TODO: Implement the CSS styles for the calculator
+   Your task is to style the calculator to match the design in the image.
+   You'll need to style the body, calculator container, display, buttons, and other elements.
+   Use appropriate colors, sizes, and layouts to create a visually appealing calculator.
+  
+   Have fun styling your calculator app!
+*/
+
+
+.calculator{
+   width: 350px;
+   height: 500px;
+   background-color: black;
+   text-align: center;
+   margin: 5% auto;
+   border-radius: 5%;
+   padding: 0rem 0.3rem ;
+}
+
+.calculator-display{
+   display: flex;
+   align-items: center;
+   justify-content: right;
+   width: 100%;
+   height: 100px;
+   color: white;
+   /* text-align: justify; */
+}
+
+.calculator-buttons{
+   display: grid;
+   grid-template-columns: 1fr 1fr 1fr 1fr;
+   grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr;
+   margin-top: 20px;
+}
+
+button{
+   width: 4rem;
+   margin: 0 auto;
+   margin-bottom: 15px;
+   height: 60px;
+   border-radius: 50%;
+   font-size: x-large;
+   color: white;
+   background-color: rgb(73, 73, 73);
+   border: none;
+}
+
+.large-button{
+   grid-column: 1/3;
+   width: 85%;
+   border-radius: 50px;
+}
+
+#display{
+   font-size: 3rem;
+   margin-right: 2rem;
+   
+}
+
+.orange{
+   background-color: rgb(218, 144, 7);
+}
+
+.gray{
+   background-color: rgb(196, 196, 196);
+   color: black;
+}
