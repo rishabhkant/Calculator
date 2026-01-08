@@ -35,17 +35,21 @@ const display = document.getElementById('display');
 let currentInput = ''
 
 function clearDisplay(){
-    currentInput = 0;
-    display.textContent = currentInput;
+    currentInput = '';
+    display.textContent = "0";
 }
 
-function deletedLast(){
-    currentInput.slice(0,-1);
+function deleteLast(){
+    currentInput = currentInput.slice(0,-1);
     display.textContent = currentInput || "0";
 }
 
 function appendOperator(x){
-    currentInput = currentInput + x;
+    if (currentInput === "") return;
+    const lastChar = currentInput.slice(-1);
+    if ("+-*/%".includes(lastChar)) return;
+    
+    currentInput += x;
     display.textContent = currentInput;
 }
 
@@ -55,16 +59,18 @@ function appendNumber(x){
 }
 
 function calculateResult(){
-    let result = eval(currentInput);
+    const expression = currentInput.replace(/(\d+)%/g, "($1/100)");
+    const result = eval(expression);
     display.textContent = result;
+    currentInput = result.toString();
 }
 
 
-const btn = document.querySelectorAll('button');
-btn.forEach(element => {
-    element.addEventListener('click' , (e)=>{
-        let num = parseInt(e.target.textContent);
-        appendNumber(num);
-    })
-});
+// const btn = document.querySelectorAll('button');
+// btn.forEach(element => {
+//     element.addEventListener('click' , (e)=>{
+        // let num = parseInt(e.target.textContent);
+        // appendNumber(num);
+//     })
+// });
 
